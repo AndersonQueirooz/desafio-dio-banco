@@ -1,17 +1,8 @@
-public class ContaCorrente {
-    public int agencia;
-    public int numero;
-    public double saldo;
-
-    public void sacar() {
-
-    }
-    
-    public void depositar() {
-
-    }
-
-    public void transferir() {
-
+public class ContaCorrente extends Conta {
+    public void imprimirExtrato() {
+        System.out.println("=== Extrato Conta Corrente ===");
+        System.out.println(String.format("Agência: %d", this.getAgencia()));
+        System.out.println(String.format("Número: %d", this.getNumero()));
+        super.imprimirExtrato();
     }
 }
