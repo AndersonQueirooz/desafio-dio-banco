@@ -3,7 +3,7 @@ public class Main {
         Conta cc = new ContaCorrente();
         Conta poupanca = new ContaPoupanca();
 
-        cc.imprimirExtrato();
-        poupanca.imprimirExtrato();
+        cc.imprimirInfosComuns();
+        poupanca.imprimirInfosComuns();
     }
 }

@@ -1,11 +1,11 @@
 public class Conta {
     
     public Conta() {
-        this.agencia = Conta.AGENCIAPADRAO;
-        this.numero = SEQUENCIAL++;
+        this.agencia = Conta.AGENCIAPADRAO; // Inicializa a agência com o valor padrão
+        this.numero = SEQUENCIAL++; // Atribui o número sequencial e incrementa para a próxima conta
     }
-    private static int SEQUENCIAL = 1;
-    protected static final int AGENCIAPADRAO = 0001;
+    private static int SEQUENCIAL = 1; // Atributo estático para gerar números sequenciais para a conta
+    protected static final int AGENCIAPADRAO = 0001; // Atributo estático para agência padrão
     protected int agencia;
     protected int numero;
     protected double saldo;
@@ -37,7 +37,10 @@ public class Conta {
         return saldo;
     }
 
-    public void imprimirExtrato() {
-        System.out.println("Saldo: " + this.getSaldo());
+    protected void imprimirInfosComuns() {
+        System.out.println("=== Extrato Conta Poupança ===");
+        System.out.println(String.format("Agência: %d", this.getAgencia()));
+        System.out.println(String.format("Número: %d", this.getNumero()));
+        System.out.println(String.format("Saldo: %.2f", this.getSaldo()));        
     }
 }
