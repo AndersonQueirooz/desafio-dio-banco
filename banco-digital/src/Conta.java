@@ -1,6 +1,7 @@
 public class Conta {
     
-    public Conta() {
+    public Conta(Cliente cliente) {
+        this.cliente = cliente;
         this.agencia = Conta.AGENCIAPADRAO; // Inicializa a agência com o valor padrão
         this.numero = SEQUENCIAL++; // Atribui o número sequencial e incrementa para a próxima conta
     }
@@ -9,6 +10,7 @@ public class Conta {
     protected int agencia;
     protected int numero;
     protected double saldo;
+    protected Cliente cliente;
 
     public void sacar(double valor) {
         this.saldo -= valor;
@@ -39,6 +41,7 @@ public class Conta {
 
     protected void imprimirInfosComuns() {
         System.out.println("=== Extrato Conta Poupança ===");
+        System.out.println(String.format("Titular: %s", this.cliente.getNome()));
         System.out.println(String.format("Agência: %d", this.getAgencia()));
         System.out.println(String.format("Número: %d", this.getNumero()));
         System.out.println(String.format("Saldo: %.2f", this.getSaldo()));        
